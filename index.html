@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chúc Tết Gia Đình - Bính Ngọ 2026</title>
+    <!-- Font chữ đẹp -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome cho icon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(145deg, #fce8b3 0%, #f8d5a3 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Hoa mai và hoa đào trang trí nền */
+        .decoration {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .decoration i {
+            position: absolute;
+            color: rgba(255, 215, 0, 0.2);
+            font-size: 60px;
+            transform: rotate(15deg);
+        }
+
+        .decoration i.fa-branch {
+            color: rgba(180, 60, 30, 0.15);
+            font-size: 80px;
+        }
+
+        /* Hoa mai */
+        .decoration .fa-leaf:nth-child(1) { top: 5%; left: 2%; transform: rotate(-10deg); }
+        .decoration .fa-leaf:nth-child(2) { bottom: 8%; right: 3%; transform: rotate(25deg); font-size: 90px; color: rgba(255, 200, 0, 0.2);}
+        .decoration .fa-leaf:nth-child(3) { top: 15%; right: 5%; transform: rotate(70deg); color: rgba(220, 20, 60, 0.1);}
+        .decoration .fa-tree:nth-child(4) { bottom: 5%; left: 5%; color: rgba(0, 100, 0, 0.1); font-size: 100px;}
+
+        /* Container chính */
+        .container {
+            position: relative;
+            z-index: 10;
+            max-width: 1100px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(8px);
+            border-radius: 60px 60px 40px 40px;
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.2), 0 0 0 2px #f7e05e inset, 0 0 0 5px #d44c2f inset;
+            padding: 20px;
+            transition: 0.3s;
+            border: 1px solid #ffcc80;
+        }
+
+        /* Header với câu đối đỏ */
+        .header {
+            background: #c93f2b;
+            background: linear-gradient(135deg, #b63a2a 0%, #d14530 100%);
+            border-radius: 50px 50px 30px 30px;
+            padding: 25px 20px 20px 20px;
+            text-align: center;
+            color: #ffecb3;
+            box-shadow: 0 10px 0 #7b2d1f;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .header h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 5rem;
+            font-weight: 400;
+            color: #fff6d9;
+            text-shadow: 3px 3px 0 #b33a1e, 6px 6px 0 rgba(0,0,0,0.2);
+            line-height: 1.1;
+            letter-spacing: 2px;
+        }
+
+        .header h2 {
+            font-size: 2.2rem;
+            font-weight: 600;
+            color: #ffffbb;
+            text-transform: uppercase;
+            letter-spacing: 8px;
+            margin-top: -10px;
+            text-shadow: 2px 2px 0 #9b2c1a;
+        }
+
+        .header .nam-2026 {
+            font-size: 3rem;
+            font-weight: 700;
+            background: #ffd966;
+            display: inline-block;
+            padding: 10px 40px;
+            border-radius: 60px;
+            color: #a5270c;
+            text-shadow: none;
+            box-shadow: 0 5px 0 #b45f2b;
+            margin-top: 10px;
+            border: 2px solid #f1c40f;
+        }
+
+        /* Nội dung chính: Ảnh gia đình và lời chúc */
+        .main-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            background: #fffef7;
+            border-radius: 40px;
+            padding: 30px 25px;
+            box-shadow: inset 0 2px 10px #ffe49e, 0 10px 20px rgba(150, 70, 20, 0.3);
+            border: 2px solid #f7c46e;
+            margin-bottom: 25px;
+        }
+
+        .family-photo {
+            flex: 1.2;
+            min-width: 280px;
+            background: #ffe3b5;
+            border-radius: 50px;
+            padding: 15px;
+            box-shadow: 0 0 0 5px white, 0 15px 25px #b96f3d;
+        }
+
+        .photo-frame {
+            background: #fcedd3;
+            border-radius: 40px;
+            padding: 10px;
+            box-shadow: inset 0 0 0 5px #fabc60;
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: auto;
+            border-radius: 35px;
+            display: block;
+            border: 3px solid #d35400;
+        }
+
+        /* Nếu bạn không có ảnh, dùng hình minh họa bằng CSS */
+        .placeholder-image {
+            width: 100%;
+            aspect-ratio: 4/3;
+            background: linear-gradient(145deg, #ffc481, #feae6a);
+            border-radius: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            border: 3px solid #d35400;
+        }
+
+        .placeholder-image .family-icon {
+            font-size: 120px;
+            color: #fff6d0;
+            text-shadow: 0 10px 15px #b9451c;
+            z-index: 2;
+        }
+
+        .placeholder-image::before {
+            content: "☀";
+            font-size: 300px;
+            color: #ffebb5;
+            position: absolute;
+            top: -50px;
+            right: -50px;
+            opacity: 0.5;
+            transform: rotate(25deg);
+        }
+
+        .wishes-text {
+            flex: 1.5;
+            min-width: 280px;
+            padding: 10px 20px;
+        }
+
+        .wishes-text h3 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3.8rem;
+            color: #b33f22;
+            font-weight: 400;
+            line-height: 1;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 0 #ffe69b;
+        }
+
+        .wishes-text p {
+            font-size: 1.3rem;
+            font-weight: 500;
+            color: #3a281c;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .wishes-text p i {
+            font-size: 2rem;
+            width: 40px;
+            color: #e67e22;
+        }
+
+        .highlight-text {
+            background: #ffd98c;
+            padding: 10px 20px;
+            border-radius: 100px;
+            font-weight: 600;
+            font-size: 1.5rem;
+            color: #992d12;
+            display: inline-block;
+            margin: 10px 0;
+            border: 2px dashed #d35400;
+        }
+
+        .signature {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.5rem;
+            text-align: right;
+            color: #aa3f24;
+            margin-top: 25px;
+            border-top: 2px solid #f39c12;
+            padding-top: 15px;
+        }
+
+        /* Phần lì xì và ngựa (biểu tượng Bính Ngọ) */
+        .gift-section {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            background: #ffeec2;
+            border-radius: 40px;
+            padding: 25px;
+            box-shadow: 0 8px 0 #c5935b, inset 0 2px 15px #ffffdd;
+            border: 1px solid #f1b956;
+        }
+
+        .horse-icon {
+            flex: 1;
+            min-width: 150px;
+            background: #fce5b1;
+            border-radius: 60px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 25px 10px;
+            border: 5px solid #d9a066;
+        }
+
+        .horse-icon i {
+            font-size: 120px;
+            color: #ab4d1f;
+            filter: drop-shadow(5px 10px 3px #b96e33);
+        }
+
+        .horse-icon span {
+            font-size: 2rem;
+            font-weight: 700;
+            background: #bf4d2b;
+            color: #ffffaa;
+            padding: 8px 20px;
+            border-radius: 40px;
+            margin-top: 10px;
+            border: 2px solid #ffd966;
+        }
+
+        .lixi-box {
+            flex: 3;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .lixi-item {
+            background: #e6392b;
+            background: radial-gradient(circle at 30% 20%, #ff6b4a, #bb2f1f);
+            width: 140px;
+            height: 170px;
+            border-radius: 30px 30px 15px 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 12px 0 #741f12, 0 5px 20px #a65217;
+            border: 2px solid #fdcb6e;
+            transition: transform 0.2s;
+            color: #fef7b6;
+        }
+
+        .lixi-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .lixi-item i {
+            font-size: 55px;
+            margin-bottom: 10px;
+            color: #fce284;
+        }
+
+        .lixi-item .amount {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: #f1c40f;
+            color: #a4230b;
+            padding: 5px 15px;
+            border-radius: 40px;
+            border: 2px solid white;
+        }
+
+        .lixi-item p {
+            font-size: 1.3rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+        }
+
+        /* Countdown và footer */
+        .footer-note {
+            margin-top: 30px;
+            background: #fad58b;
+            border-radius: 50px;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            border: 2px solid #f1b04a;
+            box-shadow: 0 5px 0 #a75924;
+        }
+
+        .footer-note p {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #572916;
+        }
+
+        .footer-note .date {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.2rem;
+            background: white;
+            border-radius: 60px;
+            padding: 10px 25px;
+            box-shadow: inset 0 0 0 2px #e67e22;
+            color: #c0392b;
+        }
+
+        /* Responsive */
+        @media (max-width: 700px) {
+            .header h1 { font-size: 3.5rem; }
+            .header h2 { font-size: 1.5rem; letter-spacing: 4px; }
+            .wishes-text h3 { font-size: 3rem; }
+            .footer-note { flex-direction: column; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Trang trí nền -->
+    <div class="decoration">
+        <i class="fas fa-leaf"></i>
+        <i class="fas fa-leaf"></i>
+        <i class="fas fa-leaf"></i>
+        <i class="fas fa-tree"></i>
+    </div>
+
+    <div class="container">
+        <!-- Header câu đối may mắn -->
+        <div class="header">
+            <h1>Chúc Mừng Năm Mới</h1>
+            <h2>Gia Đình Yêu Thương</h2>
+            <div class="nam-2026">BÍNH NGỌ 2026</div>
+        </div>
+
+        <!-- Khu vực ảnh và lời chúc chính -->
+        <div class="main-content">
+            <div class="family-photo">
+                <div class="photo-frame">
+                    <!-- Hình ảnh gia đình (bạn có thể thay bằng ảnh thật, ở đây dùng placeholder) -->
+                    <div class="placeholder-image">
+                        <i class="fas fa-users family-icon"></i>
+                        <!-- <img src="your-family-photo.jpg" alt="Ảnh gia đình">  Bỏ comment và thay link khi có ảnh -->
+                    </div>
+                </div>
+                <div style="text-align: center; margin-top: 15px; font-weight: 600; color: #984b23;">Gia đình hạnh phúc · Xuân Bính Ngọ</div>
+            </div>
+            <div class="wishes-text">
+                <h3>Xuân Đoàn Viên</h3>
+                <p><i class="fas fa-heart" style="color:#e63946;"></i> <strong>Chúc cả nhà:</strong> Sức khỏe dồi dào, vạn sự như ý</p>
+                <p><i class="fas fa-horse" style="color:#b95b27;"></i> <strong>Năm Bính Ngọ:</strong> Mã đáo thành công, tài lộc thịnh vượng</p>
+                <p><i class="fas fa-home" style="color:#e67e22;"></i> <strong>Gia đình:</strong> Ấm no, hạnh phúc, sum vầy</p>
+                <div class="highlight-text">
+                    <i class="fas fa-star"></i> Phúc Lộc Thọ - An Khang Thịnh Vượng <i class="fas fa-star"></i>
+                </div>
+                <p style="font-style:italic; color:#7b3f1d;">"Năm mới chúc nhau sức khỏe nhiều. Trăm ngàn sung túc giống như siêu. Gia đình hạnh phúc tình thương mến. Rước lộc, đón tài, vận phát triển."</p>
+                <div class="signature">
+                    Yêu thương, <br> Gia đình [Tên bạn]
+                </div>
+            </div>
+        </div>
+
+        <!-- Linh vật ngựa và lì xì đầu năm -->
+        <div class="gift-section">
+            <div class="horse-icon">
+                <i class="fas fa-horse"></i>
+                <span>Bính Ngọ</span>
+                <i class="fas fa-horse-head" style="font-size: 50px; margin-top: 10px; color:#9b5b2b;"></i>
+            </div>
+            <div class="lixi-box">
+                <div class="lixi-item">
+                    <i class="fas fa-red-envelope"></i>
+                    <div class="amount">100k</div>
+                    <p>Lộc Vàng</p>
+                </div>
+                <div class="lixi-item">
+                    <i class="fas fa-red-envelope"></i>
+                    <div class="amount">200k</div>
+                    <p>Phát Tài</p>
+                </div>
+                <div class="lixi-item">
+                    <i class="fas fa-red-envelope"></i>
+                    <div class="amount">500k</div>
+                    <p>Đại Lộc</p>
+                </div>
+                <div class="lixi-item">
+                    <i class="fas fa-cny-sign"></i>
+                    <div class="amount">🧧</div>
+                    <p>Vạn Sự</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Đếm ngược và thông tin ngày Tết -->
+        <div class="footer-note">
+            <p><i class="fas fa-clock"></i> Đếm ngược đến giao thừa Bính Ngọ:</p>
+            <div class="date" id="countdown">29 ngày 14:25:10</div>
+            <p><i class="fas fa- calendar-alt"></i> Mùng 1 Tết: 17/02/2026</p>
+        </div>
+    </div>
+
+    <script>
+        // Nhúng script đơn giản để đếm ngược (tùy chọn, có thể bỏ)
+        function updateCountdown() {
+            const tetDate = new Date('2026-02-17T00:00:00'); // Mùng 1 Tết 2026 (âm lịch)
+            const now = new Date();
+            const diff = tetDate - now;
+
+            if (diff <= 0) {
+                document.getElementById('countdown').innerHTML = 'Chúc mừng năm mới!';
+                return;
+            }
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+            document.getElementById('countdown').innerHTML = `${days} ngày ${hours.toString().padStart(2,'0')}:${minutes.toString().padStart(2,'0')}:${seconds.toString().padStart(2,'0')}`;
+        }
+
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+    </script>
+    <!-- Lưu ý: Ngày mùng 1 Tết Bính Ngọ 2026 dương lịch là 17/02/2026. Đã cập nhật trong countdown. -->
+</body>
+</html>
